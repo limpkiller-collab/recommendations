@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>추천 선반</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <h1>추천 선반</h1>
+      <p id="summary" class="summary">추천을 불러오는 중이에요.</p>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="종류">
+        <button class="tab active" data-type="all" role="tab" aria-selected="true">전체</button>
+        <button class="tab" data-type="movie" role="tab" aria-selected="false">영화</button>
+        <button class="tab" data-type="book" role="tab" aria-selected="false">책</button>
+      </div>
+      <div class="control-row">
+        <label class="search-wrap">
+          <input id="search" type="search" placeholder="제목·감독·저자로 검색" autocomplete="off" />
+        </label>
+        <label class="sort-wrap">
+          <span class="sr-only">정렬</span>
+          <select id="sort">
+            <option value="latest" selected>최신순</option>
+            <option value="title">제목순</option>
+            <option value="rating">평점순</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <main id="content">
+      <div id="status" class="status">불러오는 중…</div>
+
+      <section id="section-movie" class="section" hidden>
+        <div class="section-head">
+          <h2>영화</h2>
+          <span class="caption">금·토 오전 8시 · 넷플릭스</span>
+        </div>
+        <div id="grid-movie" class="grid"></div>
+      </section>
+
+      <section id="section-book" class="section" hidden>
+        <div class="section-head">
+          <h2>책</h2>
+          <span class="caption">토요일 오전 · sam 무제한</span>
+        </div>
+        <div id="grid-book" class="grid"></div>
+      </section>
+
+      <div id="empty" class="empty" hidden>
+        <p class="empty-title">찾는 추천이 없어요</p>
+        <p class="empty-desc">검색어를 바꾸거나 전체 목록에서 다시 찾아보세요.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      영화는 금·토 오전 8시에 넷플릭스에서, 책은 토요일 오전에 sam 무제한에서 골라요. 새 추천이 나오면 이 선반에 날짜순으로 쌓입니다.
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
